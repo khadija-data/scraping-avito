@@ -42,7 +42,7 @@ except Exception as e:
 # =========================
 # LOAD DATA
 # =========================
-df = pd.read_csv("annonces_features.csv", encoding="utf-8")
+df = pd.read_csv("staging/annonces_features.csv", encoding="utf-8")
 
 # =========================
 # SAFE COLUMN CREATION

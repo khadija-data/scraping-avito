@@ -1,23 +1,19 @@
 FROM python:3.11-slim
 
+# باش ما يوقفش install ديال packages
+ENV PYTHONUNBUFFERED=1
+
+# working directory داخل container
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y \
-    curl \
-    gnupg2 \
-    unixodbc \
-    unixodbc-dev \
-    && curl https://packages.microsoft.com/keys/microsoft.asc | apt-key add - \
-    && curl https://packages.microsoft.com/config/debian/11/prod.list \
-       > /etc/apt/sources.list.d/mssql-release.list \
-    && apt-get update \
-    && ACCEPT_EULA=Y apt-get install -y msodbcsql18 \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
-
+# نسخ requirements
 COPY requirements.txt .
+
+# install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
+# نسخ المشروع كامل
 COPY . .
 
-RUN mkdir -p /app/staging /app/logs
+# تشغيل التطبيق
+CMD ["python", "main.py"]

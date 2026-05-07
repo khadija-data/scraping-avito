@@ -51,6 +51,7 @@ print(f"Lignes restantes : {df.shape[0]}")
 
 df["ville_quartier"] = df["ville_quartier"].apply(unquote)
 
+
 # Sauvegarder
 df.to_csv("annonces_clean.csv", index=False)
 print("Fichier sauvegardé !")
