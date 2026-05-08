@@ -2,9 +2,14 @@ version: "3.9"
 
 services:
 
+  # =========================
+  # POSTGRES
+  # =========================
   db:
     image: postgres:15
+
     container_name: postgres_db
+
     restart: always
 
     environment:
@@ -18,10 +23,21 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
+
+  # =========================
+  # PGADMIN
+  # =========================
   pgadmin:
     image: dpage/pgadmin4
+
     container_name: pgadmin
+
     restart: always
 
     environment:
@@ -33,6 +49,26 @@ services:
 
     depends_on:
       - db
+
+
+  # =========================
+  # PIPELINE
+  # =========================
+  pipeline:
+    build: .
+
+    container_name: pipeline_service
+
+    command: python pipeline/run_pipeline.py
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    restart: always
+
+    volumes:
+      - .:/app
 
 
 volumes:

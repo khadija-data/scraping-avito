@@ -1,19 +1,17 @@
-FROM python:3.11-slim
+FROM python:3.11
 
-# باش ما يوقفش install ديال packages
-ENV PYTHONUNBUFFERED=1
-
-# working directory داخل container
 WORKDIR /app
 
-# نسخ requirements
 COPY requirements.txt .
 
-# install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
-# نسخ المشروع كامل
+# تثبيت dependencies ديال chrome (مهم للسيلينيوم)
+RUN apt-get update && apt-get install -y \
+    chromium \
+    chromium-driver \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY . .
 
-# تشغيل التطبيق
-CMD ["python", "main.py"]
+CMD ["python", "pipeline/run_pipeline.py"]
